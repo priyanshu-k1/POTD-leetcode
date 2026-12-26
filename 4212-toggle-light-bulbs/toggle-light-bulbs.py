@@ -1,14 +1,11 @@
 class Solution:
     def toggleLightBulbs(self, bulbs: list[int]) -> list[int]:
-        mp = {}
+        bulb = [False]*101
         sol = []
         for i in bulbs:
-            if i in mp:
-                mp[i] += 1
-            else:
-                mp[i] = 1
-        for key,val in mp.items():
-            if val%2 != 0:
-                sol.append(key)
-        return [] if not sol else sorted(sol)
+            bulb[i] = not bulb[i]
+        for i in range(101):
+            if bulb[i]:
+                sol.append(i)
+        return sol
         
